@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Reda ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffe6f0,#fff5f8);
+overflow-x:hidden;
+min-height:100vh;
+}
+
+/* ENVELOPE PAGE */
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.envelope{
+font-size:130px;
+cursor:pointer;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+.open-btn{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+font-size:20px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* MAIN */
+
+#main{
+display:none;
+padding:40px 15px;
+}
+
+.card{
+max-width:900px;
+margin:auto;
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 30px rgba(0,0,0,0.15);
+text-align:center;
+position:relative;
+z-index:10;
+}
+
+h1{
+color:#ff4d88;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:20px;
+color:#777;
+margin-bottom:25px;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-bottom:35px;
+flex-wrap:wrap;
+}
+
+.box{
+background:#fff0f5;
+padding:15px;
+border-radius:15px;
+width:100px;
+}
+
+.number{
+font-size:30px;
+font-weight:bold;
+color:#ff4d88;
+}
+
+.message{
+margin-top:25px;
+font-size:20px;
+line-height:2;
+color:#444;
+}
+
+.final-question{
+margin-top:35px;
+font-size:28px;
+font-weight:bold;
+color:#ff4d88;
+}
+
+button.submit{
+background:#ff4d88;
+color:white;
+border:none;
+padding:15px;
+width:100%;
+border-radius:15px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border-radius:12px;
+border:1px solid #ddd;
+}
+
+/* HEARTS */
+
+.heart{
+position:fixed;
+font-size:25px;
+animation:float 8s linear infinite;
+z-index:1;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+/* STARS */
+
+.star{
+position:fixed;
+animation:twinkle 3s infinite;
+z-index:1;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+/* ROSES */
+
+.rose{
+position:fixed;
+font-size:25px;
+animation:fall 10s linear infinite;
+z-index:1;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px);
+}
+100%{
+transform:translateY(110vh);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="intro">
+
+<h1>✨ A Special Birthday Surprise For Reda ✨</h1>
+
+<div class="envelope">
+💌
+</div>
+
+<button class="open-btn" onclick="openSurprise()">
+🎁 Open Your Birthday Surprise
+</button>
+
+</div>
+
+<div id="main">
+
+<div class="card">
+
+<h1>🎂 Happy Birthday Reda ❤️</h1>
+
+<div class="subtitle">
+A little surprise made especially for you...
+</div>
+
+<div class="countdown">
+
+<div class="box">
+<div class="number" id="days">0</div>
+Days
+</div>
+
+<div class="box">
+<div class="number" id="hours">0</div>
+Hours
+</div>
+
+<div class="box">
+<div class="number" id="minutes">0</div>
+Minutes
+</div>
+
+<div class="box">
+<div class="number" id="seconds">0</div>
+Seconds
+</div>
+
+</div>
+
+<div class="message">
+
+<p>❤️ Hbiba diali Reda ❤️</p>
+
+<br>
+
+<p>
+3arfa belli mumkin mazal mqalq mni,
+walakin kanwa3dek belli had semaine dial birthday dyalk
+ghadi tkoun wa7da men a7san les semaines ❤️
+</p>
+
+<br>
+
+<p>
+Hit had hiya simana li tzad fiha aktar personne kanbghi,
+w li ghadi nb9a nbghi dima.
+</p>
+
+<br>
+
+<p>
+Kntmena mn qalbi belli had surprises li wajedt lik
+i3jbouk w ykhliwk tbtsem.
+</p>
+
+<br>
+
+<p>
+Stay tuned... mazal kayn ma ytfeta7 🎁✨
+</p>
+
+<br>
+
+<p>
+Happy Birthday my favorite person ❤️
+</p>
+
+<br>
+
+<p>
+Love uuuu ❤️❤️
+</p>
+
+</div>
+
+<div class="final-question">
+
+🌹 Which day would you like us to celebrate together? 🌹
+
+</div>
+
+<br>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="submit" type="submit">
+
+❤️ Yes, I Accept This Birthday Invitation ❤️
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function openSurprise(){
+
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+
+}
+
+/* COUNTDOWN */
+
+const birthday = new Date("June 5, 2026 00:00:00");
+
+setInterval(()=>{
+
+const now = new Date();
+
+const diff = birthday - now;
+
+document.getElementById("days").innerHTML =
+Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("hours").innerHTML =
+Math.floor((diff/(1000*60*60))%24);
+
+document.getElementById("minutes").innerHTML =
+Math.floor((diff/(1000*60))%60);
+
+document.getElementById("seconds").innerHTML =
+Math.floor((diff/1000)%60);
+
+},1000);
+
+/* HEARTS */
+
+for(let i=0;i<50;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(5+Math.random()*6)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+/* STARS */
+
+for(let i=0;i<40;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.innerHTML="✨";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* ROSES */
+
+for(let i=0;i<30;i++){
+
+let rose=document.createElement("div");
+
+rose.className="rose";
+
+rose.innerHTML="🌹";
+
+rose.style.left=Math.random()*100+"vw";
+
+rose.style.animationDuration=
+(8+Math.random()*5)+"s";
+
+document.body.appendChild(rose);
+
+}
+
+</script>
+
+</body>
+</html>
